@@ -8,6 +8,9 @@ on:
         description: Unique name of this instance, also the name of its resource group.
         value: ${{ jobs.determine_names.outputs.resourceGroupName }}
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh

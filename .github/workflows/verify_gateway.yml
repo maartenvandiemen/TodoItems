@@ -10,6 +10,9 @@ on:
         required: true
         description: Own (azurewebsites.net) url of the web app
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh

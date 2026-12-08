@@ -37,6 +37,9 @@ on:
         description: "Url of the Application Gateway in front of the webApp"
         value: ${{jobs.create_env.outputs.gatewayUrl}}
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh

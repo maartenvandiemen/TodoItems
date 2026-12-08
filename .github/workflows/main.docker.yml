@@ -19,6 +19,9 @@ on:
         - Debug
         - Release
 
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh
@@ -44,12 +47,16 @@ jobs:
   
   build:
     needs: [determine_variables]
+    permissions:
+      contents: read
     uses: ./.github/workflows/build.yml
     with:
       buildConfiguration: ${{needs.determine_variables.outputs.buildConfiguration}}
     secrets: inherit
 
   determine_names:
+    permissions:
+      contents: read
     uses: ./.github/workflows/determine_names.yml
 
   dockerfile_artifact:
@@ -120,6 +127,10 @@ jobs:
   # Deploys the network and the web app (see Deployment/main.bicep).
   create_env:
     needs: [determine_names, build, push_docker_image]
+    permissions:
+      id-token: write
+      contents: read
+      deployments: write
     uses: ./.github/workflows/create_env.yml
     with:
       region: ${{ vars.AZURE_REGION }}
@@ -131,6 +142,10 @@ jobs:
 
   deploy_db:
     needs: [determine_names, build, create_env]
+    permissions:
+      id-token: write
+      contents: read
+      deployments: write
     uses: ./.github/workflows/deploy_db.yml
     with:
       sqlServerName: ${{needs.create_env.outputs.sqlServerName}}
@@ -141,6 +156,8 @@ jobs:
 
   verify_gateway:
     needs: [create_env, deploy_db]
+    permissions:
+      contents: read
     uses: ./.github/workflows/verify_gateway.yml
     with:
       gatewayUrl: ${{needs.create_env.outputs.gatewayUrl}}
@@ -148,6 +165,9 @@ jobs:
 
   smoketests:
     needs: [create_env, verify_gateway]
+    permissions:
+      contents: read
+      deployments: write
     uses: ./.github/workflows/smoketests.yml
     with:
       baseUrl: ${{needs.create_env.outputs.gatewayUrl}}
@@ -157,6 +177,10 @@ jobs:
   delete_env:
     if: ${{ always() && needs.determine_names.result == 'success' && needs.create_env.result != 'skipped' }}
     needs: [determine_names, create_env, smoketests]
+    permissions:
+      id-token: write
+      contents: read
+      deployments: write
     uses: ./.github/workflows/delete_env.yml
     with:
       resourceGroupName: ${{ needs.determine_names.outputs.resourceGroupName }}
