@@ -7,6 +7,9 @@ on:
     secrets:
       SA_PASSWORD:
         required: true
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh

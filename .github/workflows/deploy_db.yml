@@ -24,6 +24,9 @@ on:
       SA_PASSWORD:
         required: true
         description: password of the username to login with on Azure SQL
+permissions:
+  contents: read
+
 defaults:
   run:
     shell: pwsh
