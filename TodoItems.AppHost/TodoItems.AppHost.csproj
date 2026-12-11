@@ -17,6 +17,7 @@
     <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.1" />
     <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <PackageReference Include="Aspire.Hosting.SqlServer" Version="17.0.1" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 
 </Project>
