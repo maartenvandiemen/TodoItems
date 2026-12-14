@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1
 COPY . /app
 WORKDIR /app
 ENTRYPOINT ["dotnet", "TodoItems.Api.dll"]
